@@ -82,6 +82,102 @@ other	                457
 return_how_to	        387
 refund_refused	      50
 
+SQL QUERY
+SELECT COUNT(*) AS refunds, ROUND(SUM(refund_amount), 2) AS refunded_amount
+FROM returns
+WHERE status = 'refunded';
+
+OUTPUT
+refunds	        refunded_amount
+4754	          461525.77
+
+SQL QUERY
+SELECT o.channel, COUNT(DISTINCT o.id) AS orders
+FROM orders o
+WHERE o.status = 'completed'
+GROUP BY o.channel;
+
+OUTPUT
+channel	      orders
+online	      26422
+store	        17001
+
+SQL QUERY
+WITH r AS (
+SELECT * FROM returns
+WHERE channel = 'post'
+), w AS (
+SELECT julianday(refunded_at) - julianday(received_at) AS d FROM r
+)
+SELECT ROUND(d, 1) AS p50_days FROM w
+ORDER BY d LIMIT 1 OFFSET (SELECT (COUNT(*) - 1) * 50 / 100 FROM w);
+
+OUTPUT
+p50_days
+5.1
+
+SQL QUERY
+WITH w AS (
+SELECT julianday(refunded_at) - julianday(received_at) AS d FROM returns WHERE channel = 'post'
+)
+SELECT ROUND(100.0 * SUM(d > 7) / COUNT(*), 1) AS over_7_pct FROM w;
+
+OUTPUT
+over_7_pct
+28.7
+
+SQL QUERY
+SELECT COUNT(*) AS refund_contacts FROM contacts WHERE reason = 'where_is_my_refund';
+
+OUTPUT
+refund_contacts
+4529
+
+SQL QUERY
+WITH r AS (
+SELECT * FROM returns WHERE channel = 'post'
+), w AS (
+SELECT julianday(refunded_at) - julianday(requested_at) AS d FROM r
+)
+SELECT
+(SELECT ROUND(d, 1) FROM w ORDER BY d LIMIT 1 OFFSET (SELECT (COUNT(*) - 1) * 50 / 100 FROM w)) AS p50_days;
+
+OUTPUT
+p50_days
+8.8
+
+SQL QUERY
+WITH s AS (
+SELECT (julianday(refunded_at) - julianday(requested_at)) * 1440 AS d
+FROM returns WHERE channel = 'store'
+)
+SELECT ROUND(d) AS p50_minutes FROM s ORDER BY d LIMIT 1 OFFSET (SELECT (COUNT(*) - 1) * 50 / 100 FROM s);
+
+OUTPUT
+p50_minutes
+13
+
+SQL QUERY
+SELECT substr(created_at, 1, 7) AS month, COUNT(*) AS contacts
+FROM contacts WHERE reason = 'where_is_my_refund'
+GROUP BY month ORDER BY month;
+
+OUTPUT
+month	         contacts
+2025-01	       699
+2025-02	       295
+2025-03	       322
+2025-04	       254
+2025-05	       226
+2025-06	       216
+2025-07	       395
+2025-08	       653
+2025-09	       245
+2025-10	       211
+2025-11	       299
+2025-12      	 714
+
+
 Summary:
 queries.sql holds the five queries, each with its question and the value I got.
 All values match the expected ones.
