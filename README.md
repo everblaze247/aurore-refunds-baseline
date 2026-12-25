@@ -317,6 +317,11 @@ What did you hand to an AI assistant, and what did you check yourself?
 Answer:
 What I delegated (a first draft of the stories, the BPMN from my notes, a sensitivity table) and the part I verified or decided on my own: the source of each requirement, the numbers, the recommendation. Both halves matter.
 
+Project Summary:
+I took a sponsor's complaint and turned it into five numbers with definitions anyone can rerun. I also found two data problems that had kept finance and operations disagreeing for months, tested every claim in the brief without making anyone wrong, and walked into the interviews with the questions that matter.
+
+My notes also have one verdict per claim: what is true, what is not, and the number behind it.
+
 
 
 
