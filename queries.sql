@@ -108,4 +108,6 @@ other	                457
 return_how_to	        387
 refund_refused	        50
 
-
+Summary:
+queries.sql holds the five queries, each with its question and the value I got.
+All values match the expected ones.
