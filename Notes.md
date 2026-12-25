@@ -1,7 +1,7 @@
 
 PROFILE OF DATASETS
 
-What to find
+What to find:
 Before any KPI is checked, the data must first be profiled to confirm their authenticity and observable errors. Provided data is profiled by asking the following set of questions: 
 
 Q1. How big is each table?
