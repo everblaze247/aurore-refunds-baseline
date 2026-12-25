@@ -337,6 +337,16 @@ month	                          contacts
 2025-11	                        299
 2025-12	                        714
 
+THE DEFINITION TABLE
+This shows one line per KPI and forms the heart of my ReadME.md document.
+
+KPI	           Numerator	         Denominator	        Window	           Population	           Cleaning	                           Value
+Refunds	     refunded returns		                    requested in 2025	    all channels	      five spellings, one per order	   4,936, 481,415.82 dollars
+Return rate     	…	                   …	               …	                  …	                   …	                                …
+Refund time	      …		                                   …	                  …	                   …	                                median …, P90 …
+Long waits	      …	                   …	               …	                  …	                   …	                                …
+Refund contacts	  …	                   …	               …	                  …	                   …	                                …
+
 This stage of the project is done when:
 queries.sql holds the four checks.
 My notes also have one verdict per claim: what is true, what is not, and the number behind it.
